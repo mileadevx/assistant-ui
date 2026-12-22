@@ -18,7 +18,7 @@ env:
 jobs:
   version:
     name: Version packages
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       # The changelog generator looks up the pull request behind each change.
@@ -72,7 +72,7 @@ jobs:
     name: Create Version PR
     needs: version
     if: needs.version.outputs.patch_artifact_id != ''
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
       pull-requests: write
@@ -114,7 +114,7 @@ jobs:
 
   dispatch:
     name: Trigger npm publish
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       # Required to create the repository dispatch event.
       contents: write
