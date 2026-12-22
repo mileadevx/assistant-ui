@@ -24,7 +24,7 @@ concurrency:
 jobs:
   test:
     name: pytest (${{ matrix.package }}, ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     strategy:
       fail-fast: false
