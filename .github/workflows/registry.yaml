@@ -31,7 +31,7 @@ env:
 jobs:
   deploy-production:
     name: Deploy Production
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # A literal group, because inside a workflow_call github.workflow names the
     # caller, so a release deploy and a manual one would not exclude each other.
     concurrency:

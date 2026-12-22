@@ -21,7 +21,7 @@ env:
 jobs:
   approve:
     name: Resolve release SHA
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: pypi-publish-approval
       cancel-in-progress: true
@@ -94,7 +94,7 @@ jobs:
   summary:
     name: Resolve publish target
     needs: approve
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     outputs:
       should_publish: ${{ steps.target.outputs.shouldPublish }}
       version: ${{ steps.target.outputs.version }}
@@ -223,7 +223,7 @@ jobs:
       - approve
       - summary
     if: needs.summary.outputs.should_publish == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     outputs:
@@ -269,7 +269,7 @@ jobs:
       - build
     if: needs.summary.outputs.should_publish == 'true'
     environment: pypi publish
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       # Required for PyPI trusted publishing (OIDC).
@@ -318,7 +318,7 @@ jobs:
       - approve
       - summary
       - publish
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
     concurrency:

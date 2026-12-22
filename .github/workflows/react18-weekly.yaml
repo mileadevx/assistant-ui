@@ -21,7 +21,7 @@ concurrency:
 jobs:
   react18:
     name: React 18
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     steps:
       - name: Checkout code repository
