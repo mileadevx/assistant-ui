@@ -106,7 +106,7 @@ jobs:
   lint:
     name: Oxlint + Oxfmt
     if: github.event_name == 'push'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     steps:
       - name: Checkout code repository
@@ -132,7 +132,7 @@ jobs:
   review-policy:
     name: Review Policy Scripts
     if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     steps:
       - name: Checkout code repository
@@ -157,7 +157,7 @@ jobs:
 
   workspace-ranges:
     name: Workspace Ranges
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 2
     steps:
       - name: Checkout code repository
@@ -211,7 +211,7 @@ jobs:
 
   knip:
     name: Knip
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Checkout code repository
@@ -239,7 +239,7 @@ jobs:
 
   skills-commit:
     name: Skills Commit Pins
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 2
     steps:
       - name: Checkout code repository
@@ -260,7 +260,7 @@ jobs:
 
   build:
     name: Build Changed Packages
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     permissions:
       contents: read
@@ -463,7 +463,7 @@ jobs:
   build-apps:
     name: Build Changed Apps
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - name: Checkout code repository
@@ -556,7 +556,7 @@ jobs:
 
   api-reference-drift:
     name: API Reference Drift
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Checkout code repository
@@ -614,7 +614,7 @@ jobs:
   typecheck:
     name: Typecheck Changed Packages
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Checkout code repository
