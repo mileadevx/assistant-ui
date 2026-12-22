@@ -42,7 +42,7 @@ concurrency:
 jobs:
   plan:
     name: Plan coverage
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 2
     outputs:
       run: ${{ steps.inputs.outputs.run }}
@@ -139,7 +139,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [0, 1]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     # assistant-stream's resumable store and apps/docs need a live Redis, or their Redis suites skip and miss their coverage thresholds.
     services:
@@ -244,7 +244,7 @@ jobs:
     name: Test Coverage
     needs: [plan, shards]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     steps:
       - name: Verify coverage jobs
